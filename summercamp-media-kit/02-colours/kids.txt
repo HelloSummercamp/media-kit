@@ -1,0 +1,8 @@
+Coral             #FF6B4A
+Grass             #2EAD6B
+Sky               #6FB7F2
+Sunny             #FFD43B
+Butter            #FFE89A
+Cream             #FFF8EC
+Ink               #1B1B2F
+Button green      #22995B

@@ -1,0 +1,1 @@
+import sharp from 'sharp'; const [bg,out,...f]=process.argv.slice(2); for (const [i,x] of f.entries()) await sharp(x).resize(700,420,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}}).flatten({background:bg}).png().toFile(`${out}${x.split('/').pop().replace('.png','')}.png`);

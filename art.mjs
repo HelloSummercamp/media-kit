@@ -1,0 +1,34 @@
+// Style blocks and every scene prompt. AI makes pictures only: all wording is typeset later.
+const RULES = `STRICT: no text, letters, numbers, logos, signs, watermarks, borders or frames anywhere, including on clothes, books, screens, flags and boxes. No horned animals or horns, no skulls, no magic, no occult symbols. This is for a Christian camp in Kotagiri in the Nilgiri hills of Tamil Nadu, India. Hands have five fingers.`;
+
+export const KIDS = `Cheerful 2D cartoon illustration matching the attached reference exactly: bold dark navy (#1B1B2F) ink outlines, flat bright colours with one simple shadow tone, big smiles, rounded shapes. South Indian children aged 7 to 12 with varied warm brown skin tones, modest everyday summer clothes (T-shirts, shorts, frocks, sandals). Palette: coral #FF6B4A, grass green #2EAD6B, sky blue #6FB7F2, sunny yellow #FFD43B, cream #FFF8EC. ${RULES}`;
+
+export const TEENS = `Cinematic documentary photograph, 35mm lens, shallow depth of field, matching the moody grade of the attached references: deep near-black shadows (#0C0C10), one strong coloured practical light, natural skin. South Indian teenagers aged 16 to 18, modest everyday clothes, focused on real work, not posing or looking at the camera. Realistic working tools. ${RULES}`;
+
+const ROOM = 'Composition: keep the top 50% of the frame simple and uncluttered with nothing important in it, because words go there. All people and objects sit in the lower half.';
+const SHEET = 'on a perfectly flat, uniform pure magenta #FF00FF background with no shadows, gradients or texture. Leave wide magenta gaps between items so none touch or overlap. No magenta or pink inside the items.';
+
+const kids = (prompt, o = {}) => ({ style: KIDS, refs: ['kids.webp', 'hero.webp'], prompt: `${prompt} ${ROOM}`, ...o });
+const teens = (prompt, o = {}) => ({ style: TEENS, refs: ['movies.jpg', 'music.jpg', 'software.jpg'], prompt: `${prompt} ${ROOM}`, ...o });
+
+export const art = {
+  'kids-arrival': kids('Five children with backpacks and rolled mats run out of a small yellow hill bus onto a grassy camp field, arms up. Tea-garden hills and big plain blue sky above.'),
+  'kids-games': kids('Children in blue, green and red team bandanas in a tug of war on a grassy field, laughing and leaning back, one tumbling over. Plain sunny yellow sky with soft pale rays above.'),
+  'kids-songs': kids('Four children sing together: one plays a ukulele, one a small Indian drum, one a tambourine, one claps. Colourful music notes float close around them. Plain coral-orange background above.'),
+  'kids-skits': kids('Children perform a funny skit on a small wooden stage: one wears a paper crown and a bedsheet robe, one is in a fluffy woolly lamb hood with soft round ears, one rows a cardboard boat. Red curtains at the far left and right edges, plain sky-blue backdrop above.'),
+  'kids-food': kids('Children sit in a row on a mat eating a South Indian meal of rice, sambar, poriyal and appalam off banana leaves, grinning, one reaching for more. Plain grass-green background above.'),
+  'kids-story': kids('Evening story time: a friendly young adult leader with an open plain-covered Bible sits with six children on mats around a warm glowing lantern, all listening closely. Hill silhouettes, and a calm deep navy-blue starry sky above.'),
+  'kids-mystery': kids('Children crowd around one huge closed cardboard box with a big yellow ribbon and lean in to listen and peek, wide-eyed and excited. Warm golden light leaks from under the lid. Plain sky-blue background above.'),
+  'kids-kites': kids('Children run up a green hill flying colourful diamond kites, tents and bunting behind them, tea-garden hills in the distance, small puffy clouds.', { ratios: ['4:5', '9:16', '16:9'] }),
+  'kids-cast': { style: KIDS, refs: ['kids.webp'], ratios: ['16:9'], prompt: `The six children from the first reference, same faces, hair and clothes colours, each drawn separately full body in one row, each in a different cheerful pose: waving hello, jumping, pointing up, holding a flag, cheering with both arms up, giving a thumbs up. The girl in the red frock wears coral-orange instead. Each has a thick white die-cut sticker edge, ${SHEET}` },
+  'kids-stickers': { style: KIDS, refs: ['st-music.webp', 'st-food.webp', 'sun.webp'], ratios: ['4:3'], prompt: `Sticker sheet of exactly 12 separate objects in a neat grid of 4 columns and 3 rows, same sticker style as the references, each with a thick white die-cut edge: orange tent, glowing lantern, green backpack, diamond kite, yellow school bus, whistle on a cord, wrapped gift box, closed Bible with a plain white cross on its cover, steaming tumbler of tea, blue water balloon, red megaphone, green hill with sunrise. ${SHEET}` },
+
+  'teens-hardware': teens('Close view of two teenagers at a dark workbench soldering a small wheeled robot car, a 3D printer glowing behind them. The strong accent light is lime green.'),
+  'teens-software': teens('Two teenagers side by side at a laptop in a dark room, one pointing at the blurred, unreadable screen, a phone in the other hand to test an app. The strong accent light is cyan blue.'),
+  'teens-music': teens('A small teenage band rehearses in a dim studio: a girl singing into a microphone, a boy on acoustic guitar, another on keyboard. The strong accent light is warm coral red.'),
+  'teens-movies': teens('A teenage film crew of three shoots a scene at dusk in a Nilgiri tea garden: one holds a phone on a gimbal, one a boom microphone, one a small LED panel. The accent light is violet.'),
+  'teens-showcase': teens('Showcase night in a rustic hall: parents and younger children gather round a table as teenagers show a small robot and a tablet, a projector beam glowing overhead. Accent lights in lime and violet.'),
+  'teens-chores': teens('Teenagers washing steel plates and cups together at a long outdoor sink after dinner, sleeves rolled up, laughing with each other. Warm bulb light against blue dusk.'),
+  'teens-night': teens('Seen from behind, eight teenagers sit on a grassy hilltop at blue hour with an acoustic guitar and a lantern, looking over misty Nilgiri hills and distant town lights. Large clean dark sky above.', { ratios: ['4:5', '9:16', '16:9'] }),
+  'teens-stickers': { style: `Bold flat vector-style sticker icons for teenagers, thick near-black #0C0C10 outlines, limited to lime #C8F03C, cyan #4CC9F0, coral #FF6F59, violet #9B7BFF and off-white #F5F5F0. Geometric, modern, not childish, no faces. ${RULES}`, refs: [], ratios: ['4:3'], prompt: `Sticker sheet of exactly 12 separate objects in a neat grid of 4 columns and 3 rows, each with a thick off-white die-cut edge: desktop 3D printer, small wheeled robot, soldering iron, laptop, smartphone, microchip, acoustic guitar, studio microphone, headphones, clapperboard, phone on a gimbal, wrench crossed with a screwdriver. ${SHEET}` },
+};

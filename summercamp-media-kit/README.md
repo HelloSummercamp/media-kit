@@ -1,0 +1,19 @@
+# Summercamp media kit
+
+Start with **SUMMERCAMP-BRAND-GUIDE.pdf**.
+
+| Folder | What's in it |
+|---|---|
+| 01-logo | Kids and Teens logos, icons and track badges (SVG and see-through PNG) |
+| 02-colours | Palettes and colour codes |
+| 03-fonts | The five fonts and their licences |
+| 04-patterns | 13 patterns: repeating tiles and 1920 px backgrounds |
+| 05-stickers | 30 see-through stickers, including six kids |
+| 06-scenes | 15 pictures with no words, for feed and story |
+| 07-clips | `logo-intro`: the 8-second Summercamp intro and 6-second Teens sting, with sound. `scenes`: seven clips with no words. `with-words`: the same clips, ready to post. `loops`: the "Year 2 theme?" loop |
+| 08-socials | 16 posts, each as feed and story, plus `captions.md` |
+| 09-qr-codes | Website, Teens page, Add my kids |
+| 10-story-lines | Campaign plan, video scripts, and ideas for the theme and characters |
+| 11-templates | Layout guides and prompts for making new art |
+
+The scene clips were made at 480p and enlarged. They're fine for phones, but don't put them on a big screen. The logo animations are full quality.
