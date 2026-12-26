@@ -17,8 +17,9 @@ Needs **bun** and **ffmpeg**. In this folder: `bun install`, then `bunx playwrig
 | `bun cutouts.mjs [name…]` | Teens cut-outs in 05, from `art/teens-cutouts`. Needs a Mac |
 | `bun posts.mjs [name…]` | Posts in 08, plus the wordless teens scenes in 06. Kids words are at the top of the file, teens words are in `teens.mjs` |
 | `bun clips.mjs [name…]` | Kids scene clips in 07, plain and with words, from `art/clips` |
-| `bun motion/sound.mjs`, `bun motion/sound-teens.mjs` | The soundtracks. Run before rendering |
-| `bun motion/render.mjs <piece>` | Everything that moves: `intro-wide`, `intro-story`, `teens-wide`, `teens-story`, `theme-tease`, each teens post by name (`teens-06-chores`) and each wordless teens scene (`scene-chores`). Add `still 0.5 3.2` to check single moments |
+| `bun motion/sound.mjs` | The Summercamp intro's soundtrack. Run before rendering |
+| `bun motion/render.mjs <piece>` | Everything that moves: `intro-wide`, `intro-story`, `theme-tease`, each teens post by name (`teens-06-chores`) and each wordless teens scene (`scene-chores`). Add `still 0.5 3.2` to check single moments |
+| `sh motion/teens3d/make.sh [intro\|loop] [violet\|clear]` | The 3D teens logo animation, both sizes. Needs Blender 5 and uv, and about 35 minutes |
 | `bun guide.mjs` | Brand guide PDF and layout guides |
 | `bun qrcheck.mjs` | Reads back the QR code on every post |
 

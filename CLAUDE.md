@@ -26,6 +26,7 @@ This repo makes the media kit for Summercamp Year 2 (kids) and Summercamp Teens.
 | `posts.mjs` | Draws every post. The kids words and layout are here |
 | `clips.mjs` | Turns `art/clips/*.mp4` into kids clips, plain and with words |
 | `motion/` | Logo animations, the loop, soundtracks, and all moving teens posts (`teens-clips.mjs`) |
+| `motion/teens3d/` | The 3D teens logo animation, made in Blender. `scene.py` holds the set, the characters and all their acting; `sound.mjs` has the matching sounds; `art/teens-props/` has the headphones and robot car, made with Meshy |
 | `guide.mjs` | Brand guide PDF and layout guides |
 | `art.mjs` | Prompts for the pictures |
 | `art/` | Chosen AI pictures and raw clips. Can't be rebuilt exactly, so don't overwrite them |
@@ -52,13 +53,16 @@ Teens rules: headlines are lowercase, two to four words. Chat bubbles carry the 
 bun kit.mjs && bun specks.mjs
 bun posts.mjs && bun qrcheck.mjs
 bun clips.mjs
-bun motion/sound.mjs && bun motion/sound-teens.mjs
-for p in intro-wide intro-story teens-wide teens-story theme-tease; do bun motion/render.mjs $p; done
+bun motion/sound.mjs
+for p in intro-wide intro-story theme-tease; do bun motion/render.mjs $p; done
 for p in $(bun -e "import { teensPosts as t } from './teens.mjs'; console.log(t.flatMap((p) => [p.n, ...(p.n.includes('questions') ? [] : ['scene-' + p.n.slice(9)])]).join(' '))"); do bun motion/render.mjs $p; done
+sh motion/teens3d/make.sh   # slow: 3D render
 bun guide.mjs
 ```
 
-**Change a logo animation:** check single moments first with `bun motion/render.mjs intro-wide still 0.5 3.2`, then render it. Run the sound scripts first on a fresh clone, because the soundtracks live in `out/`.
+**Change the 3D teens logo:** edit the times and moves in `pose()` in `scene.py`, and the same times in `sound.mjs`. Draft before the full render: `blender -b -P motion/teens3d/scene.py -- wide out/logo3d`, then `blender -b out/logo3d/wide.blend -P motion/teens3d/render.py -- out/logo3d/draft 25 10 every:3`. The tiles are characters through movement only: no faces, no added words. t is the gymnast, the first e rolls, the second e loves its headphones, n arrives by robot car, s is always late. A long render once turned the letters flat black halfway, so always run `bun motion/teens3d/check.mjs`. Meshy costs credits: ask before using `meshy.mjs`.
+
+**Change the Summercamp intro:** check single moments first with `bun motion/render.mjs intro-wide still 0.5 3.2`, then render it. Run the sound scripts first on a fresh clone, because the soundtracks live in `out/`.
 
 ## Before you say it's done
 

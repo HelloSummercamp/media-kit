@@ -1,0 +1,10 @@
+// Makes 3D props with Meshy (uses credits). Key is read from ~/keys/meshy-api-key.txt or MESHY_API_KEY and never stored here.
+// bun motion/teens3d/meshy.mjs picture <name> <sticker.png> "<prompt>"   then   bun motion/teens3d/meshy.mjs model <name>
+import { readFileSync, writeFileSync } from 'node:fs'; import { homedir } from 'node:os'; import sharp from 'sharp';
+const [job, name, src, prompt] = process.argv.slice(2), D = 'out/logo3d/meshy/', key = process.env.MESHY_API_KEY || readFileSync(`${homedir()}/keys/meshy-api-key.txt`, 'utf8').trim(), A = 'https://api.meshy.ai/openapi/v1/';
+const call = async (p, body) => { const r = await fetch(A + p, { method: body ? 'POST' : 'GET', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) }), j = await r.json(); if (!r.ok) { console.log(name, r.status, JSON.stringify(j).slice(0, 400)); process.exit(1); } return j; };
+const uri = async (f) => 'data:image/png;base64,' + (await sharp(f).flatten({ background: '#fff' }).png().toBuffer()).toString('base64');
+const path = job === 'picture' ? 'image-to-image' : 'image-to-3d';
+const { result } = await call(path, job === 'picture' ? { ai_model: 'nano-banana-pro', prompt, reference_image_urls: [await uri(src)] } : { image_url: await uri(`${D}${name}.png`), ai_model: 'meshy-7.5', texture_resolution: '4k', enable_pbr: true, target_formats: ['glb'] });
+writeFileSync(`${D}${name}-${job}.id`, result);
+for (;;) { await Bun.sleep(5000); const t = await call(`${path}/${result}`); if (t.status === 'SUCCEEDED') { const u = job === 'picture' ? t.image_urls[0] : t.model_urls.glb, b = Buffer.from(await (await fetch(u)).arrayBuffer()); if (job === 'picture') await sharp(b).png().toFile(`${D}${name}.png`); else writeFileSync(`${D}${name}.glb`, b); console.log(name, job, 'done', t.consumed_credits ?? '', b.length); break; } if (['FAILED', 'CANCELED'].includes(t.status)) { console.log(name, t.status, JSON.stringify(t.task_error)); process.exit(1); } }

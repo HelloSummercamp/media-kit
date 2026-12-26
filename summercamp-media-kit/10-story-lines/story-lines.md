@@ -47,7 +47,7 @@ There are no dates here because camp dates aren't announced. Move to the next pa
 
 | Part | The feeling | Use | Ask | Move on when |
 |---|---|---|---|---|
-| 1. The idea | "This is for us" | Teens sting, teens-01 | Look at the page | The first posts are out |
+| 1. The idea | "This is for us" | Teens logo animation, teens-01 | Look at the page | The first posts are out |
 | 2. Pick a track | "That one's me" | teens-02 to teens-05, one a day | Which track? | All four are out |
 | 3. The honest bit | "OK, this is real" | teens-06, teens-07, teens-09 | Send it to your parents | Replies slow down |
 | 4. Help us plan it | "They asked us" | teens-08 | Fill in the 2-minute form | There's enough to choose a week and a price |
@@ -75,12 +75,12 @@ All of these use clips already in the kit. Add captions on screen, since most pe
 | 5–9 s | `theme-tease-loop-9x16` | Year 2 theme? | "Is it... food?" |
 | 9–14 s | `kids-07-theme-tease` | Guess in the comments | "Shh! It's a surprise." |
 
-### 3. "Four tracks" (teens, 18 s, 9:16)
+### 3. "Four tracks" (teens, 21 s, 9:16)
 | Time | Picture | Words on screen | Sound |
 |---|---|---|---|
 | 0–6 s | `with-words/teens-01-launch` | (already on it) | A message pop for each bubble |
 | 6–12 s | `with-words/teens-02-hardware` | (already on it) | Whirr, then a cheer |
-| 12–18 s | `teens-sting-9x16` | (none, the sting does it) | Sting music |
+| 12–21 s | `teens-logo-9x16` | (none, just the logo) | Its own music |
 
 ### 4. "A letter to a parent" (teens, 20 s, 9:16)
 | Time | Picture | Words, read by a team member |
