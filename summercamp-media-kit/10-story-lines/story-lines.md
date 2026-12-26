@@ -85,7 +85,7 @@ All of these use clips already in the kit. Add captions on screen, since most pe
 ### 4. "A letter to a parent" (teens, 20 s, 9:16)
 | Time | Picture | Words, read by a team member |
 |---|---|---|
-| 0–4 s | `scenes/teens-launch` | "We're planning a camp for 15 to 18 year olds." |
+| 0–4 s | `scenes/teens-launch` | "We're planning a camp for 14 to 18 year olds." |
 | 4–8 s | `scenes/teens-hardware` | "They'll build something, and other people will use it." |
 | 8–12 s | `scenes/teens-chores` | "They'll also wash up." |
 | 12–16 s | `scenes/teens-showcase` | "On the last day, you see all of it." |

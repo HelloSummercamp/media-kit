@@ -27,7 +27,7 @@ const label = (text, c, t = 0.1) => tape(text, c, t, 'right:44px;top:44px', 1.5,
 
 export const teensPosts = [
   { n: 'teens-01-launch', bg: 'violet', ink: 0, body: () =>
-    blob(`<circle cx="50" cy="50" r="46" fill="${T.lime}"/>`, 'width:1150px;left:-35px;top:480px') + label('ages 15–18', T.lime)
+    blob(`<circle cx="50" cy="50" r="46" fill="${T.lime}"/>`, 'width:1150px;left:-35px;top:480px') + label('ages 14–18', T.lime)
     + bub('plans for summer?', '#fff', 'l', 0.4, 'left:52px;top:158px') + bub('sleep', T.pink, 'r', 1.3, 'right:52px;top:212px') + big('or make<br>stuff.', '#fff', 208, 2.2, 'left:44px;top:308px')
     + sq('zig', T.coral, 2.5, 'width:210px;right:60px;top:420px') + people('jump', 2.3, 'width:890px;left:95px;top:628px') + foot('build it, code it, play it, film it', T.pink, '#fff', 3.2) },
   { n: 'teens-02-hardware', bg: 'lime', ink: 1, body: () =>
@@ -61,7 +61,7 @@ export const teensPosts = [
     + big('help us<br>plan it.', '#fff', 222, 0.3, 'left:44px;top:168px') + people('sleep', 0.8, 'width:470px;right:24px;top:478px', 3) + bub('wake up. we need you', '#fff', 'l', 1.3, 'left:44px;top:610px', -1.5)
     + bub('5 more minutes', T.lime, 'r', 2.1, 'left:250px;top:750px', 2) + bub('it takes 2', '#fff', 'l', 2.9, 'left:44px;top:890px', -1.5) + foot('which track? which weeks? you tell us', T.cyan, '#fff', 3.6) },
   { n: 'teens-09-questions', bg: 'cyan', ink: 1, body: () => label('good questions', T.pink)
-    + [['who’s it for?', 'l', '#fff'], ['15 to 18, done with 10th', 'r', T.lime], ['how long?', 'l', '#fff'], ['six days. you live there', 'r', T.lime], ['doing what??', 'l', '#fff'], ['robots, apps, songs or films. pick one', 'r', T.lime], ['do we have to wash up', 'l', '#fff'], ['yes', 'r', T.pink]].map(([x, s, c], i) => bub(x, c, s, 0.3 + i * 0.5, `${s === 'l' ? 'left' : 'right'}:52px;top:${160 + i * 112}px`, [-1, 1, 1, -1, -1, 1, 1, -4][i], i === 5 ? 47 : 52)).join('')
+    + [['who’s it for?', 'l', '#fff'], ['14 to 18', 'r', T.lime], ['how long?', 'l', '#fff'], ['six days. you live there', 'r', T.lime], ['doing what??', 'l', '#fff'], ['robots, apps, songs or films. pick one', 'r', T.lime], ['do we have to wash up', 'l', '#fff'], ['yes', 'r', T.pink]].map(([x, s, c], i) => bub(x, c, s, 0.3 + i * 0.5, `${s === 'l' ? 'left' : 'right'}:52px;top:${160 + i * 112}px`, [-1, 1, 1, -1, -1, 1, 1, -4][i], i === 5 ? 47 : 52)).join('')
     + sticker('robot', 1.2, 'width:210px;right:60px;top:135px', 9) + foot('summer 2027', T.pink, '#fff', 4.4) },
 ];
 

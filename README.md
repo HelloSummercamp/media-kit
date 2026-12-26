@@ -41,6 +41,6 @@ Checked against the website in December 2026. If the website changes, the websit
 
 - **Contact:** hellosummercamp.com, hello@hellosummercamp.com. No phone numbers.
 - **Kids:** Year 2 is coming, dates soon. Four days of fun: games, songs, skits, food. The theme is a secret (last year: Superheroes). "Add your kids now and we'll text you the day registration opens."
-- **Teens:** ages 15–18, 10th standard completed. Summer 2027, six days, residential. Hardware, software, music, movies. AI in every track, real users, showcase day, chores.
+- **Teens:** ages 14–18. Summer 2027, six days, residential. Hardware, software, music, movies. AI in every track, real users, showcase day, chores.
 - **Not decided, so never print:** kids dates, any price, the Year 2 theme, the teens week.
 - **AI-made or drawn people** are never called our campers. Real children's photos need their parents' permission.

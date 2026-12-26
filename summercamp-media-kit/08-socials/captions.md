@@ -51,7 +51,7 @@ hellosummercamp.com
 Every teens post has a moving version in `07-clips/with-words` with the same name. The chat in the picture is the joke, so keep the caption short and factual.
 
 **teens-01-launch**
-plans for summer? Summercamp Teens is a six-day residential camp for ages 15 to 18 who have finished 10th standard. Build it, code it, play it or film it. Summer 2027.
+plans for summer? Summercamp Teens is a six-day residential camp for ages 14 to 18. Build it, code it, play it or film it. Summer 2027.
 hellosummercamp.com/teens
 #SummercampTeens #Summer2027
 

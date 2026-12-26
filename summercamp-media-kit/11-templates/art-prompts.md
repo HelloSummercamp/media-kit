@@ -19,7 +19,7 @@ Teens pictures are cut out afterwards, so the background must be plain. No refer
 
 > Bright, happy studio photograph, crisp even daylight, sharp focus, high detail. [Who is there and what funny or excited thing they are doing.] Modest everyday clothes in plain colours. Close together, full bodies from head to shoes, everyone and everything fully inside the frame with space around them. Perfectly plain, flat, evenly lit light grey background, nothing else in the picture. No text, letters, numbers or logos anywhere, including on clothes. No forehead marks. Hands have five fingers. Two arms and two legs each.
 
-Start with "South Indian teenagers aged 15 to 18". Big reactions work best: laughing, jumping, panicking, cheering. To get the black-and-white look, save the picture in `art/teens-cutouts` and run `bun cutouts.mjs`, or use Canva's background remover and a black-and-white filter.
+Start with "South Indian teenagers aged 14 to 18". Big reactions work best: laughing, jumping, panicking, cheering. To get the black-and-white look, save the picture in `art/teens-cutouts` and run `bun cutouts.mjs`, or use Canva's background remover and a black-and-white filter.
 
 Say what the hair looks like and ask for "no forehead marks". Asking for "bare foreheads" gave us bald people.
 
