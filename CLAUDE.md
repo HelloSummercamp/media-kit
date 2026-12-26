@@ -19,11 +19,13 @@ This repo makes the media kit for Summercamp Year 2 (kids) and Summercamp Teens.
 | Path | What it is |
 |---|---|
 | `brand.mjs` | Colours, fonts and the logo letters. Every other script imports it, so change brand values here |
+| `teens.mjs` | The teens look, and the words and layout of every teens post |
 | `logos.mjs`, `patterns.mjs` | Draw the logos and patterns |
 | `kit.mjs` | Writes logos, colours, patterns, stickers, scenes and QR codes into the kit |
-| `posts.mjs` | The words and layout of every post. The `posts` list is at the top |
-| `clips.mjs` | Turns `art/clips/*.mp4` into plain clips and clips with words |
-| `motion/` | Logo animations, the loop and their soundtracks |
+| `cutouts.mjs`, `cutout.swift` | Cut teens out of their photos and give them the print look. Mac only |
+| `posts.mjs` | Draws every post. The kids words and layout are here |
+| `clips.mjs` | Turns `art/clips/*.mp4` into kids clips, plain and with words |
+| `motion/` | Logo animations, the loop, soundtracks, and all moving teens posts (`teens-clips.mjs`) |
 | `guide.mjs` | Brand guide PDF and layout guides |
 | `art.mjs` | Prompts for the pictures |
 | `art/` | Chosen AI pictures and raw clips. Can't be rebuilt exactly, so don't overwrite them |
@@ -32,11 +34,17 @@ This repo makes the media kit for Summercamp Year 2 (kids) and Summercamp Teens.
 
 Edited by hand: `03-fonts/`, `08-socials/captions.md`, `10-story-lines/`, `11-templates/art-prompts.md` and the kit's `README.md`. Change everything else in the kit through its script, or the next run will overwrite it.
 
+## The two looks
+
+Kids are a sunny cartoon. Teens are cut-out photos, tape, squiggles and chat bubbles on bright flat colour. Don't mix them.
+
+Teens rules: headlines are lowercase, two to four words. Chat bubbles carry the joke, tape carries the facts. Jokes are about the situation, never someone's looks, faith, marks or money. The old dark "night studio" look is retired.
+
 ## Common jobs
 
-**Change a post's words:** edit its entry in `posts.mjs`, run `bun posts.mjs kids-02` (any name prefix), then `bun qrcheck.mjs`. Update `captions.md` if the message changed. If the post has a clip (see `WORDS` in `clips.mjs`), run `bun clips.mjs <clip name>` too.
+**Change a post's words:** edit its entry in `posts.mjs` (kids) or `teens.mjs` (teens), run `bun posts.mjs kids-02` (any name prefix), then `bun qrcheck.mjs`. Update `captions.md` if the message changed. Then redo its clip: `bun clips.mjs <clip name>` for kids (see `WORDS` in `clips.mjs`), or `bun motion/render.mjs teens-06-chores` for teens.
 
-**Add a post:** copy an entry in `posts.mjs`, give it a new `n`, and add its caption to `captions.md`. `size` shrinks a long headline; `zoom` moves the picture away from the words.
+**Add a post:** copy an entry, give it a new `n`, and add its caption to `captions.md`. Kids: `size` shrinks a long headline; `zoom` moves the picture away from the words. Teens: place each layer by hand, and make sure no bubble or tape covers a face. The number after the text is when it pops in on the moving version.
 
 **Change a colour, font or logo:** edit `brand.mjs` or `logos.mjs`, then rebuild everything in this order:
 
@@ -46,6 +54,7 @@ bun posts.mjs && bun qrcheck.mjs
 bun clips.mjs
 bun motion/sound.mjs && bun motion/sound-teens.mjs
 for p in intro-wide intro-story teens-wide teens-story theme-tease; do bun motion/render.mjs $p; done
+for p in $(bun -e "import { teensPosts as t } from './teens.mjs'; console.log(t.flatMap((p) => [p.n, ...(p.n.includes('questions') ? [] : ['scene-' + p.n.slice(9)])]).join(' '))"); do bun motion/render.mjs $p; done
 bun guide.mjs
 ```
 

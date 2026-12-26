@@ -12,12 +12,13 @@ Needs **bun** and **ffmpeg**. In this folder: `bun install`, then `bunx playwrig
 
 | Command | Makes |
 |---|---|
-| `bun kit.mjs [logos\|colours\|patterns\|cutouts\|scenes\|qr]` | Folders 01, 02, 04, 05, 06 and 09 |
+| `bun kit.mjs [logos\|colours\|patterns\|cutouts\|pieces\|scenes\|qr]` | Folders 01, 02, 04, 05, 06 and 09 |
 | `bun specks.mjs` | Tidies sticker edges. Run it after `kit.mjs cutouts` |
-| `bun posts.mjs [name…]` | Posts in 08. Words are at the top of the file |
-| `bun clips.mjs [name…]` | Scene clips in 07, plain and with words, from `art/clips` |
+| `bun cutouts.mjs [name…]` | Teens cut-outs in 05, from `art/teens-cutouts`. Needs a Mac |
+| `bun posts.mjs [name…]` | Posts in 08, plus the wordless teens scenes in 06. Kids words are at the top of the file, teens words are in `teens.mjs` |
+| `bun clips.mjs [name…]` | Kids scene clips in 07, plain and with words, from `art/clips` |
 | `bun motion/sound.mjs`, `bun motion/sound-teens.mjs` | The soundtracks. Run before rendering |
-| `bun motion/render.mjs <piece>` | Logo animations and the loop: `intro-wide`, `intro-story`, `teens-wide`, `teens-story`, `theme-tease`. Add `still 0.5 3.2` to check single moments |
+| `bun motion/render.mjs <piece>` | Everything that moves: `intro-wide`, `intro-story`, `teens-wide`, `teens-story`, `theme-tease`, each teens post by name (`teens-06-chores`) and each wordless teens scene (`scene-chores`). Add `still 0.5 3.2` to check single moments |
 | `bun guide.mjs` | Brand guide PDF and layout guides |
 | `bun qrcheck.mjs` | Reads back the QR code on every post |
 
@@ -27,9 +28,11 @@ After any change, open the result and look at it.
 
 AI makes pictures with no words. All wording is typeset in `posts.mjs`.
 
-- The current art was made in **Artlist, in the browser, with the Unlimited switch on**: Nano Banana 2.1 at 1K for pictures, Wan 3.0 at 480p for clips. It's in the Artlist folder "Summercamp Year 2". Never spend credits without asking.
+- The current art was made in **Artlist, in the browser, with the Unlimited switch on**: Nano Banana 2.1 at 1K for pictures, Wan 3.0 at 480p for the kids clips. It's in the Artlist folder "Summercamp Year 2". Never spend credits without asking.
 - That Artlist folder also holds rejected first takes. Use the versions in `art/`.
-- `art.mjs` has the prompts. `gen.mjs` can make pictures with Gemini instead, but needs a working `GEMINI_API_KEY`.
+- Teens pictures are shot on a plain grey background, then cut out and turned black and white by `cutouts.mjs`. The prompts are in the kit's `11-templates/art-prompts.md`.
+- `art/old-teens-look/` has the first, darker teens pictures. Don't use them.
+- `art.mjs` has the kids prompts and the old teens ones. `gen.mjs` can make pictures with Gemini instead, but needs a working `GEMINI_API_KEY`.
 - This is a Christian camp: no horned animals, nothing devilish or magical, no forehead marks. Ask before inventing a mascot.
 
 ## Approved facts

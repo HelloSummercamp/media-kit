@@ -40,21 +40,30 @@ export const kids = {
   'summercamp-icon': icon(116), 'summercamp-icon-square': icon(0),
 };
 
-// ---- Teens
-const A = teensRun('SUMMERCAMP', 100, 0, 1), B = teensRun('TEENS', 100, 0, 1), kB = A.width / B.width;
-const path = (r, x, y, f, k = 1) => `<path transform="translate(${x} ${y}) scale(${k})" d="${r.letters.map((l) => l.d).join('')}" fill="${f}"/>`;
-const strip = (x, y, w, h, one) => TRACKS.map((t, i) => `<rect x="${x + i * w / 4}" y="${y}" width="${w / 4 + 0.5}" height="${h}" fill="${one || t.color}"/>`).join('');
-const horiz = (base, dot, end) => svg(A.width + B.width + 170, 160, path(A, 30, 117, base) + `<circle cx="${A.width + 80}" cy="81" r="21" fill="${dot}"/>` + path(B, A.width + 130, 117, end), 'Summercamp Teens');
-const stack = (base, end, one) => svg(A.width + 60, 200 + 74 * kB, path(A, 30, 104, base) + strip(30, 130, A.width, 20, one) + path(B, 30, 174 + 72 * kB, end, kB), 'Summercamp Teens');
-const S = teensRun('S', 330, 0, 0);
-const tIcon = (r) => svg(512, 512, `<defs><clipPath id="c"><rect width="512" height="512" rx="${r}"/></clipPath></defs><g clip-path="url(#c)"><rect width="512" height="512" fill="${T.night}"/>${path(S, 256 - S.width / 2 - 34, 334, T.paper)}<circle cx="${256 + S.width / 2 + 24}" cy="298" r="36" fill="${T.lime}"/>${strip(0, 440, 512, 72)}</g>`, 'Summercamp Teens');
+// ---- Teens: "summercamp" in Unbounded Black, then t-e-e-n-s, each letter on its own shape.
+const TS = 100, A = teensRun('summercamp', TS, 0, -4.5), TW = 127; // TW = tile size
+const TILES = [['t', T.lime, [41, 41, 41, 41], -6], ['e', T.cyan, [63.5, 63.5, 63.5, 63.5], 5], ['e', T.coral, [63.5, 63.5, 32, 32], -3], ['n', T.violet, [32, 63.5, 63.5, 63.5], 6], ['s', T.pink, [70, 18, 70, 18], -5]];
+// Rounded square with its own radius at each corner: top left, top right, bottom right, bottom left
+const shape = ([a, b, c, d], s = TW) => { const k = s / TW, m = (r) => Math.min(r, TW / 2 + 6.5) * k; [a, b, c, d] = [a, b, c, d].map(m); return `M${a} 0H${s - b}A${b} ${b} 0 0 1 ${s} ${b}V${s - c}A${c} ${c} 0 0 1 ${s - c} ${s}H${d}A${d} ${d} 0 0 1 0 ${s - d}V${a}A${a} ${a} 0 0 1 ${a} 0Z`; };
+const letterOf = (l, size) => { const r = teensRun(l, size, 0, 0), h = { t: 0.66, e: 0.545, n: 0.54, s: 0.545 }[l] * size; return { d: r.letters[0].d, w: r.width, h }; };
+// one tile, centred on 0,0. knock = one-colour version with the letter cut out
+export const tile = (i, { bg, knock } = {}) => { const [l, c, r, a] = TILES[i], g = letterOf(l, 97), fill = knock || (c === bg ? '#fff' : c), letter = `translate(${-g.w / 2} ${g.h / 2})`;
+  return knock ? `<g transform="rotate(${a})"><mask id="k${i}"><path d="${shape(r)}" transform="translate(${-TW / 2} ${-TW / 2})" fill="#fff"/><path d="${g.d}" transform="${letter}" fill="#000"/></mask><rect x="-70" y="-70" width="140" height="140" fill="${fill}" mask="url(#k${i})"/></g>`
+    : `<g transform="rotate(${a})"><path d="${shape(r)}" transform="translate(${-TW / 2} ${-TW / 2})" fill="${fill}"/><path d="${g.d}" transform="${letter}" fill="${T.ink}"/></g>`; };
+export const TEENS = { textW: A.width, tileW: TW, step: TW - 7, w: A.width + 34 + TW + 4 * (TW - 7) + 40, h: 170, letters: A.letters };
+const word = (c, x, y, k = 1) => `<path transform="translate(${x} ${y}) scale(${k})" d="${A.letters.map((l) => l.d).join('')}" fill="${c}"/>`;
+const tiles = (x, y, o, k = 1) => TILES.map((_, i) => `<g transform="translate(${x + k * (TW / 2 + i * TEENS.step)} ${y}) scale(${k})">${tile(i, o)}</g>`).join('');
+const horiz = (c, o) => svg(TEENS.w, 170, word(c, 20, 112) + tiles(20 + A.width + 34, 85, o), 'Summercamp Teens');
+const kS = A.width / (TW + 4 * TEENS.step), stack = (c, o) => svg(A.width + 50, 150 + TW * kS + 34, word(c, 25, 104) + tiles(25, 150 + (TW * kS) / 2, o, kS), 'Summercamp Teens');
+const tIcon = (r) => svg(512, 512, `<defs><clipPath id="c"><rect width="512" height="512" rx="${r}"/></clipPath></defs><g clip-path="url(#c)"><rect width="512" height="512" fill="${T.violet}"/><g transform="translate(256 256) scale(2.7)">${tile(0)}</g></g>`, 'Summercamp Teens');
 export const teens = {
-  'teens-horizontal-on-dark': horiz(T.paper, T.lime, T.lime), 'teens-horizontal-on-light': horiz(T.night, '#6F8F00', T.night),
-  'teens-horizontal-white': horiz('#fff', '#fff', '#fff'), 'teens-horizontal-black': horiz(T.night, T.night, T.night),
-  'teens-stacked-on-dark': stack(T.paper, T.lime), 'teens-stacked-on-light': stack(T.night, T.night), 'teens-stacked-white': stack('#fff', '#fff', '#fff'),
+  'teens-on-light': horiz(T.ink), 'teens-on-dark': horiz('#fff'), 'teens-black': horiz(T.ink, { knock: T.ink }), 'teens-white': horiz('#fff', { knock: '#fff' }),
+  // For the brand colours: the tile that matches the background turns white
+  'teens-on-violet': horiz('#fff', { bg: T.violet }), 'teens-on-coral': horiz('#fff', { bg: T.coral }), 'teens-on-lime': horiz(T.ink, { bg: T.lime }), 'teens-on-cyan': horiz(T.ink, { bg: T.cyan }), 'teens-on-pink': horiz(T.ink, { bg: T.pink }), 'teens-on-cream': horiz(T.ink),
+  'teens-stacked-on-light': stack(T.ink), 'teens-stacked-on-dark': stack('#fff'), 'teens-stacked-on-violet': stack('#fff', { bg: T.violet }), 'teens-stacked-black': stack(T.ink, { knock: T.ink }), 'teens-stacked-white': stack('#fff', { knock: '#fff' }),
   'teens-icon': tIcon(116), 'teens-icon-square': tIcon(0),
 };
 for (const t of TRACKS) {
-  const r = teensRun(t.line, 150, 0, 1), s = teensRun('SUMMERCAMP TEENS', 38, 0, 3), w = Math.max(r.width, s.width) + 60;
-  teens[`track-${t.id}`] = svg(w, 260, path(r, 30, 140, t.color) + `<rect x="30" y="176" width="${w - 60}" height="8" fill="${t.color}"/>` + path(s, 30, 232, T.paper), `${t.line} Summercamp Teens`);
+  const r = teensRun(t.line, 150, 0, -3), w = r.width + 110;
+  teens[`track-${t.id}`] = svg(w + 20, 250, `<g transform="rotate(-2 ${w / 2} 125)"><path d="M12 26 ${w + 4} 18 ${w - 2} 226 6 218Z" fill="${t.color}"/><path transform="translate(58 172)" d="${r.letters.map((l) => l.d).join('')}" fill="${T.ink}"/></g>`, `Summercamp Teens: ${t.line}`);
 }

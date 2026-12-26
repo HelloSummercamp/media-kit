@@ -1,30 +1,6 @@
-// Shorter pieces: the Teens logo sting and the "what's the theme?" loop. Same seek(t) idea as intro.mjs.
-import { K, T, TRACKS, KIT, teensRun } from '../brand.mjs';
+// The "what's the theme?" loop. Same seek(t) idea as intro.mjs. Teens pieces are in teens-clips.mjs.
+import { K, KIT } from '../brand.mjs';
 import { kids } from '../logos.mjs';
-const A = teensRun('SUMMERCAMP', 100, 0, 1), B = teensRun('TEENS', 100, 0, 1), kB = A.width / B.width, LW = A.width, LH = 174 + 72 * kB;
-const EASE = `const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,a,d)=>cl((t-a)/d),outE=(x)=>x>=1?1:1-Math.pow(2,-10*x),inC=(x)=>x*x*x,spring=(t,a,f=2.6,z=5.5)=>t<=a?0:1-Math.exp(-z*(t-a))*Math.cos(2*Math.PI*f*(t-a));`;
-
-// 6 s. Four words cut in with their track's photo, then the logo locks up behind a four-colour wipe.
-function teensHtml(W, H) {
-  const s = (W * (W > H ? 0.62 : 0.86)) / LW, v = W > H ? 'wide' : 'story', big = W > H ? 250 : 176;
-  return `<!doctype html><meta charset=utf-8><style>*{margin:0}body{width:${W}px;height:${H}px;background:${T.night};overflow:hidden;position:relative}
-@font-face{font-family:U;src:url(file://${KIT}03-fonts/teens/Unbounded-ExtraBold.ttf)}.a{position:absolute}.sh{left:0;top:0;width:100%;height:100%;overflow:hidden}.sh img{position:absolute;left:0;width:100%;height:auto}</style>
-${TRACKS.map((t, i) => `<div class="a sh" data-i="${i}"><img src="file://${KIT}06-scenes/teens/story-9x16/${t.id}.jpg" style="${v === 'wide' ? 'top:-1750px' : 'top:0;height:100%;object-fit:cover'}"><div class="a" style="inset:0;background:linear-gradient(90deg,rgb(12 12 16/.78),rgb(12 12 16/.25))"></div><div class="a w" style="left:${W * 0.07}px;top:${v === 'wide' ? H * 0.36 : H * 0.17}px;font:${big}px/1 U;letter-spacing:-6px;color:${t.color};white-space:nowrap">${t.line}</div><div class="a b" style="left:0;bottom:0;height:22px;width:100%;background:${t.color}"></div></div>`).join('')}
-<div id="end" class="a" style="inset:0;background:${T.night}"></div>${TRACKS.map((t, i) => `<div class="a wipe" data-i="${i}" style="top:0;height:100%;width:${W * 1.3}px;left:0;background:${t.color}"></div>`).join('')}
-<svg id="logo" class="a" width="${LW * s}" height="${LH * s}" viewBox="0 0 ${LW} ${LH}" style="left:${(W - LW * s) / 2}px;top:${(H - LH * s) / 2 - (v === 'wide' ? 40 : 60)}px;overflow:visible"><g>${A.letters.map((l) => `<path class="l1" d="${l.d}" fill="${T.paper}"/>`).join('')}</g><g id="bar">${TRACKS.map((t, i) => `<rect class="r" x="${(i * LW) / 4}" y="26" width="${LW / 4 + 0.4}" height="20" fill="${t.color}"/>`).join('')}</g><g transform="translate(0 ${70 + 72 * kB}) scale(${kB})">${B.letters.map((l) => `<path class="l2" d="${l.d}" fill="${T.lime}"/>`).join('')}</g></svg>
-<div id="url" class="a" style="left:0;right:0;text-align:center;top:${H / 2 + (LH * s) / 2 + (v === 'wide' ? 40 : 40)}px;font:${v === 'wide' ? 38 : 40}px U;color:${T.paper}">Ages 15–18 · Summer 2027</div>
-<script>${EASE}const W=${W},H=${H},$$=(q)=>[...document.querySelectorAll(q)];
-window.seek=(t)=>{const cut=[0,.75,1.5,2.25,3.0];
- $$('.sh').forEach((e,i)=>{const a=cut[i],k=outE(p(t,a,.35)),on=t>=a&&t<cut[i+1]+.45;e.style.visibility=on?'visible':'hidden';e.style.clipPath='polygon(0 0,'+(k*118)+'% 0,'+(k*118-14)+'% 100%,0 100%)';e.querySelector('img').style.transform='scale('+(1.14-.07*(t-a))+')';e.querySelector('.w').style.transform='translateX('+(1-outE(p(t,a+.05,.4)))*-W*.6+'px) skewX('+(1-outE(p(t,a+.05,.45)))*-18+'deg)';e.querySelector('.b').style.transform='scaleX('+p(t,a,.75)+')';e.querySelector('.b').style.transformOrigin='0 0'});
- document.querySelector('#end').style.visibility=t>3.32?'visible':'hidden';
- $$('.wipe').forEach((e,i)=>{const q=p(t,3.0+i*.07,.75),x=-W*1.55+q*q*(3-2*q)*W*2.9;e.style.transform='translateX('+x+'px) skewX(-14deg)';e.style.visibility=q>0&&q<1?'visible':'hidden'});
- $$('.l1').forEach((e,i)=>{const k=spring(t,3.62+i*.03,1.6,7);e.setAttribute('transform','translate(0 '+(1-k)*90+')');e.style.opacity=p(t,3.62+i*.03,.1)});
- $$('.r').forEach((e,i)=>{const k=outE(p(t,3.85+i*.08,.4));e.setAttribute('width',(${LW}/4+.4)*k)});
- $$('.l2').forEach((e,i)=>{const k=spring(t,4.05+i*.06,1.8,7);e.setAttribute('transform','translate(0 '+(1-k)*-70+')');e.style.opacity=p(t,4.05+i*.06,.1)});
- const u=document.querySelector('#url');u.style.opacity=p(t,4.75,.35);u.style.transform='translateY('+(1-outE(p(t,4.75,.5)))*26+'px)'};
-document.fonts.load('40px U').then(()=>Promise.all([...document.images].map(i=>i.decode()))).then(()=>{seek(0);window.ready=true})</script>`;
-}
-
 // 4 s, loops perfectly: a wobbling gift with question marks, for the theme reveal countdown.
 function teaseHtml() {
   const W = 1080, H = 1920, C = [K.coral, K.grass, '#fff', K.purple];
@@ -43,7 +19,5 @@ document.fonts.load('40px B').then(()=>document.fonts.load('40px G')).then(()=>P
 }
 
 export const pieces = {
-  'teens-wide': { W: 1920, H: 1080, dur: 6, html: () => teensHtml(1920, 1080), out: 'teens-sting-16x9', audio: 'teens.wav' },
-  'teens-story': { W: 1080, H: 1920, dur: 6, html: () => teensHtml(1080, 1920), out: 'teens-sting-9x16', audio: 'teens.wav' },
   'theme-tease': { W: 1080, H: 1920, dur: 4, html: teaseHtml, out: 'theme-tease-loop-9x16', dirOut: 'loops' },
 };

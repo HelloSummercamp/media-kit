@@ -48,33 +48,35 @@ hellosummercamp.com
 
 ## Teens
 
-**teens-01-launch** (video: `teens-night`)
-Build it. Code it. Play it. Film it. Summercamp Teens is a six-day residential camp for ages 15 to 18 who have finished 10th standard. Pick a track and make something real. Summer 2027.
+Every teens post has a moving version in `07-clips/with-words` with the same name. The chat in the picture is the joke, so keep the caption short and factual.
+
+**teens-01-launch**
+plans for summer? Summercamp Teens is a six-day residential camp for ages 15 to 18 who have finished 10th standard. Build it, code it, play it or film it. Summer 2027.
 hellosummercamp.com/teens
 #SummercampTeens #Summer2027
 
-**teens-02-hardware** (video: `teens-hardware`)
-A voice box that answers questions. A camera that names what it sees. A 3D-printed robot car. Which one would you build?
+**teens-02-hardware**
+A voice box that answers questions. A camera that names what it sees. A 3D-printed robot car. Which one are you building?
 hellosummercamp.com/teens
 #SummercampTeens #Hardware #Robotics
 
 **teens-03-software**
-Build apps and games people actually use. The other campers are your first users, so you find out fast if it works.
+Build an app or a game, then hand it to the other campers. You find out fast if it works. Tag the friend who says "it works on my laptop".
 hellosummercamp.com/teens
 #SummercampTeens #Coding
 
-**teens-04-music** (video: `teens-music`)
-Write it, arrange it, record it, play it live. An original worship song, a hymn rearranged for the band, or a score for the film track.
+**teens-04-music**
+Write it, arrange it, record it, play it live. An original worship song, a hymn rearranged for the band, or a score for the film track. Tag your band.
 hellosummercamp.com/teens
 #SummercampTeens #Songwriting
 
 **teens-05-movies**
-A 3 to 5 minute short film, shot on phones, with real actors and real locations. What's your film about?
+A 3 to 5 minute short film, shot on phones, with real actors and real locations. What's yours about?
 hellosummercamp.com/teens
 #SummercampTeens #ShortFilm
 
 **teens-06-chores**
-Make your bed. Do your laundry. Take your turn serving and washing up. It's a live-in camp, and that's part of it.
+Make your bed. Do your laundry. Take your turn serving and washing up. It's a live-in camp, and that's part of it. Tag someone who has never washed a plate.
 hellosummercamp.com/teens
 #SummercampTeens
 
@@ -84,6 +86,11 @@ hellosummercamp.com/teens
 #SummercampTeens #ShowcaseDay
 
 **teens-08-tell-us**
-We're planning Summercamp Teens now and want your input. Tell us which track, which weeks and what works for your family. It takes 2 minutes and there's no commitment.
+We're planning Summercamp Teens now. Tell us which track, which weeks and what works for your family. It takes 2 minutes and there's no commitment.
+hellosummercamp.com/teens
+#SummercampTeens
+
+**teens-09-questions**
+You asked. (OK, your mum asked.) More answers on the website.
 hellosummercamp.com/teens
 #SummercampTeens

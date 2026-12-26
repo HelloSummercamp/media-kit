@@ -17,10 +17,19 @@ Four tracks, six days, and people who use what you make. It isn't a talk about t
 | | Kids | Teens |
 |---|---|---|
 | Talks to | Kids and their parents | Teens first, parents second |
-| Sounds like | An excited older cousin | A friend who's already in the workshop |
-| Sentences | Short and bouncy | Short and flat |
-| Yes | "Pull harder!" "Sing it LOUD!" | "Ship it." "You wash up, too." |
+| Sounds like | An excited older cousin | The group chat |
+| Sentences | Short and bouncy | Lowercase, quick, one joke. Facts stay plain |
+| Yes | "Pull harder!" "Sing it LOUD!" | "plans for summer?" "sleep" "or make stuff." |
 | No | "An unforgettable, magical journey" | "Unleash your potential" |
+
+### Writing chat for teens
+
+- Two or three bubbles at most. One sets it up, the next answers.
+- The joke is about the situation: a robot that finally moves, take 37, the dishes. Never about someone's looks, faith, marks or money.
+- Real facts go on tape or in the caption, not in a joke.
+- No emoji walls, no slang that will be old by camp.
+
+More starters: "who drank the last tea" / "define last". "is it plugged in" / "don't talk to me". "lights out at 10" / "10 what".
 
 ## Kids: the campaign in five parts
 
@@ -40,7 +49,7 @@ There are no dates here because camp dates aren't announced. Move to the next pa
 |---|---|---|---|---|
 | 1. The idea | "This is for us" | Teens sting, teens-01 | Look at the page | The first posts are out |
 | 2. Pick a track | "That one's me" | teens-02 to teens-05, one a day | Which track? | All four are out |
-| 3. The honest bit | "OK, this is real" | teens-06, teens-07 | Send it to your parents | Replies slow down |
+| 3. The honest bit | "OK, this is real" | teens-06, teens-07, teens-09 | Send it to your parents | Replies slow down |
 | 4. Help us plan it | "They asked us" | teens-08 | Fill in the 2-minute form | There's enough to choose a week and a price |
 | 5. It's on | "I'm going" | New posts with the week and price | Apply | Camp is full or starts |
 
@@ -66,21 +75,21 @@ All of these use clips already in the kit. Add captions on screen, since most pe
 | 5–9 s | `theme-tease-loop-9x16` | Year 2 theme? | "Is it... food?" |
 | 9–14 s | `kids-07-theme-tease` | Guess in the comments | "Shh! It's a surprise." |
 
-### 3. "Four tracks" (teens, 16 s, 9:16)
+### 3. "Four tracks" (teens, 18 s, 9:16)
 | Time | Picture | Words on screen | Sound |
 |---|---|---|---|
-| 0–5 s | `scenes/teens-hardware` | Six days. | Soldering, room noise |
-| 5–10 s | `scenes/teens-music` | Something real. | Guitar only |
-| 10–16 s | `teens-sting-9x16` | (none, the sting does it) | Sting music |
+| 0–6 s | `with-words/teens-01-launch` | (already on it) | A message pop for each bubble |
+| 6–12 s | `with-words/teens-02-hardware` | (already on it) | Whirr, then a cheer |
+| 12–18 s | `teens-sting-9x16` | (none, the sting does it) | Sting music |
 
 ### 4. "A letter to a parent" (teens, 20 s, 9:16)
 | Time | Picture | Words, read by a team member |
 |---|---|---|
-| 0–5 s | `scenes/teens-night` | "We're planning a camp for 15 to 18 year olds." |
-| 5–10 s | `scenes/teens-hardware` | "They'll build something, and other people will use it." |
-| 10–14 s | `teens-06-chores` | "They'll also wash up." |
-| 14–17 s | `teens-07-showcase` | "On the last day, you see all of it." |
-| 17–20 s | `teens-08-tell-us` | "Help us plan it. It takes two minutes." |
+| 0–4 s | `scenes/teens-launch` | "We're planning a camp for 15 to 18 year olds." |
+| 4–8 s | `scenes/teens-hardware` | "They'll build something, and other people will use it." |
+| 8–12 s | `scenes/teens-chores` | "They'll also wash up." |
+| 12–16 s | `scenes/teens-showcase` | "On the last day, you see all of it." |
+| 16–20 s | `teens-08-tell-us` | "Help us plan it. It takes two minutes." |
 
 ## Proposal: Year 2 themes
 

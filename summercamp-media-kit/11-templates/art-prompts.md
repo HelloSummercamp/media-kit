@@ -1,6 +1,6 @@
 # Making new pictures and clips
 
-The pictures were made with Nano Banana 2.1 at 1K, and the clips with Wan 3.0 at 480p, both in Artlist. With the **Unlimited** switch on, those settings cost no credits. If the button shows a credit price instead of ∞, stop and check the settings: Artlist goes back to a paid model each time you choose Generate Video.
+The pictures were made with Nano Banana 2.1 at 1K, and the kids clips with Wan 3.0 at 480p, both in Artlist. With the **Unlimited** switch on, those settings cost no credits. If the button shows a credit price instead of ∞, stop and check the settings: Artlist goes back to a paid model each time you choose Generate Video.
 
 **Never ask for words in a picture.** Make it text-free, then add the words in Canva or HTML.
 
@@ -15,11 +15,15 @@ Use one scene from `06-scenes` for the same group, kids or teens.
 
 **Teens**
 
-> Cinematic documentary photograph, 35mm lens, shallow depth of field, matching the moody grade of the attached references: deep near-black shadows (#0C0C10), one strong coloured practical light, natural skin. South Indian teenagers aged 16 to 18, modest everyday clothes, focused on real work, not posing or looking at the camera. Realistic working tools. STRICT: no text, letters, numbers, logos, signs, watermarks, borders or frames anywhere, including on clothes, books, screens, flags and boxes. No horned animals or horns, no skulls, no magic, no occult symbols. This is for a Christian camp in Kotagiri in the Nilgiri hills of Tamil Nadu, India. Hands have five fingers.
+Teens pictures are cut out afterwards, so the background must be plain. No reference needed. Use a square picture.
+
+> Bright, happy studio photograph, crisp even daylight, sharp focus, high detail. [Who is there and what funny or excited thing they are doing.] Modest everyday clothes in plain colours. Close together, full bodies from head to shoes, everyone and everything fully inside the frame with space around them. Perfectly plain, flat, evenly lit light grey background, nothing else in the picture. No text, letters, numbers or logos anywhere, including on clothes. No forehead marks. Hands have five fingers. Two arms and two legs each.
+
+Start with "South Indian teenagers aged 15 to 18". Big reactions work best: laughing, jumping, panicking, cheering. To get the black-and-white look, save the picture in `art/teens-cutouts` and run `bun cutouts.mjs`, or use Canva's background remover and a black-and-white filter.
 
 Say what the hair looks like and ask for "no forehead marks". Asking for "bare foreheads" gave us bald people.
 
-## 3. Add the scene and leave room for words
+## 3. Add the scene and leave room for words (kids)
 
 > Keep the top 50% of the frame simple and uncluttered with nothing important in it, because words go there. All people and objects sit in the lower half.
 
@@ -28,7 +32,7 @@ Say what the hair looks like and ask for "no forehead marks". Asking for "bare f
 Use the picture as the start frame.
 
 - Kids: "2D cartoon animation, same drawing style, locked-off camera. [What moves.] No new people or objects, no text, no camera movement."
-- Teens: "Quiet documentary film shot, locked-off camera. [What moves.] Subtle natural motion, correct hands, no new people, no text, no camera movement."
+- Teens: no AI video needed. The cut-outs are moved like stop motion by `motion/render.mjs`.
 
 ## 5. Check it
 
@@ -58,18 +62,20 @@ These are the starting prompts. A few were reworded slightly while making the fi
 
 **kids-stickers:** Sticker sheet of exactly 12 separate objects in a neat grid of 4 columns and 3 rows, same sticker style as the references, each with a thick white die-cut edge: orange tent, glowing lantern, green backpack, diamond kite, yellow school bus, whistle on a cord, wrapped gift box, closed Bible with a plain white cross on its cover, steaming tumbler of tea, blue water balloon, red megaphone, green hill with sunrise. on a perfectly flat, uniform pure magenta #FF00FF background with no shadows, gradients or texture. Leave wide magenta gaps between items so none touch or overlap. No magenta or pink inside the items.
 
-**teens-hardware:** Close view of two teenagers at a dark workbench soldering a small wheeled robot car, a 3D printer glowing behind them. The strong accent light is lime green. Composition: keep the top 50% of the frame simple and uncluttered with nothing important in it, because words go there. All people and objects sit in the lower half.
+**teens hardware:** Two teenagers, a girl with a ponytail and a boy with short curly hair, cheering with open mouths because the small wheeled robot car they built has just started moving on the table. She throws both fists up, he points in disbelief.
 
-**teens-software:** Two teenagers side by side at a laptop in a dark room, one pointing at the blurred, unreadable screen, a phone in the other hand to test an app. The strong accent light is cyan blue. Composition: keep the top 50% of the frame simple and uncluttered with nothing important in it, because words go there. All people and objects sit in the lower half.
+**teens software:** Two teenagers side by side at a white table with one open laptop, laughing hard and doing a high five above it. A girl with short wavy hair and glasses, a boy with a neat side parting. The laptop is seen from the back with a plain lid.
 
-**teens-music:** A small teenage band rehearses in a dim studio: a girl singing into a microphone, a boy on acoustic guitar, another on keyboard. The strong accent light is warm coral red. Composition: keep the top 50% of the frame simple and uncluttered with nothing important in it, because words go there. All people and objects sit in the lower half.
+**teens music:** A band of three: a girl with long loose hair singing at full volume into a handheld microphone, a boy laughing while strumming an acoustic guitar with one knee up, a boy with glasses hitting two drumsticks together over his head.
 
-**teens-movies:** A teenage film crew of three shoots a scene at dusk in a Nilgiri tea garden: one holds a phone on a gimbal, one a boom microphone, one a small LED panel. The accent light is violet. Composition: keep the top 50% of the frame simple and uncluttered with nothing important in it, because words go there. All people and objects sit in the lower half.
+**teens movies:** A playful film crew of three: a girl with a plait crouching low, filming with a phone on a gimbal; a tall boy on tiptoe holding a long boom microphone; a boy in the middle striking a silly, over-dramatic hero pose.
 
-**teens-showcase:** Showcase night in a rustic hall: parents and younger children gather round a table as teenagers show a small robot and a tablet, a projector beam glowing overhead. Accent lights in lime and violet. Composition: keep the top 50% of the frame simple and uncluttered with nothing important in it, because words go there. All people and objects sit in the lower half.
+**teens chores:** Three teenagers washing steel plates and cracking up: a boy with soap suds on his head, a girl holding a plate like a shield while she blows foam off her palm, a boy balancing a wobbly stack of plates with a panicked grin. A steel basin of foam in front.
 
-**teens-chores:** Teenagers washing steel plates and cups together at a long outdoor sink after dinner, sleeves rolled up, laughing with each other. Warm bulb light against blue dusk. Composition: keep the top 50% of the frame simple and uncluttered with nothing important in it, because words go there. All people and objects sit in the lower half.
+**teens showcase:** A teenage girl holds up the robot car she built like a trophy while her mother in a cotton saree claps, her father takes a photo on his phone, and her little brother jumps to reach it.
 
-**teens-night:** Seen from behind, eight teenagers sit on a grassy hilltop at blue hour with an acoustic guitar and a lantern, looking over misty Nilgiri hills and distant town lights. Large clean dark sky above. Composition: keep the top 50% of the frame simple and uncluttered with nothing important in it, because words go there. All people and objects sit in the lower half.
+**teens jump:** Four teenagers, two girls and two boys, caught mid-air in one big messy jump, with a guitar, a closed laptop, a small robot car and a phone on a gimbal.
+
+**teens sleep:** One teenage boy with very messy bed hair, fast asleep standing up, hugging a big white pillow, wrapped in a checked blanket, wearing odd socks.
 
 **teens-stickers:** Sticker sheet of exactly 12 separate objects in a neat grid of 4 columns and 3 rows, each with a thick off-white die-cut edge: desktop 3D printer, small wheeled robot, soldering iron, laptop, smartphone, microchip, acoustic guitar, studio microphone, headphones, clapperboard, phone on a gimbal, wrench crossed with a screwdriver. on a perfectly flat, uniform pure magenta #FF00FF background with no shadows, gradients or texture. Leave wide magenta gaps between items so none touch or overlap. No magenta or pink inside the items.

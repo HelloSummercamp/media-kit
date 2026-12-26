@@ -7,8 +7,8 @@ import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { ROOT, KIT } from '../brand.mjs';
 import { introHtml, SIZES } from './intro.mjs';
 const pieces = { 'intro-wide': { ...SIZES.wide, html: () => introHtml('wide'), dur: 8, audio: 'intro.wav', out: 'summercamp-intro-16x9' }, 'intro-story': { ...SIZES.story, html: () => introHtml('story'), dur: 8, audio: 'intro.wav', out: 'summercamp-intro-9x16' } };
-try { Object.assign(pieces, (await import('./loops.mjs')).pieces); } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND' && !/Cannot find/.test(e.message)) throw e; }
-const [name, a2, ...rest] = process.argv.slice(2), P = pieces[name], dir = `${ROOT}out/motion/${name}/`, still = a2 === 'still', fps = still ? 60 : Number(a2) || 60;
+Object.assign(pieces, (await import('./loops.mjs')).pieces, (await import('./teens-clips.mjs')).pieces);
+const [name, a2, ...rest] = process.argv.slice(2), P = pieces[name], dir = `${ROOT}out/motion/${name}/`, still = a2 === 'still', fps = still ? 60 : Number(a2) || P?.fps || 60;
 if (!P) { console.log('Pieces:', Object.keys(pieces).join(', ')); process.exit(1); }
 if (!still) rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });

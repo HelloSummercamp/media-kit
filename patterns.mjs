@@ -1,5 +1,6 @@
 // Repeating tiles. Every tile joins seamlessly: anything crossing an edge is drawn again on the other side.
-import { K, T, TRACKS } from './brand.mjs';
+import { K, T } from './brand.mjs';
+import { mark, SQ, TONE } from './teens.mjs';
 import { sun } from './logos.mjs';
 const rect = (w, h, f) => `<rect width="${w}" height="${h}" fill="${f}"/>`;
 const wrap = (w, h, body) => [-1, 0, 1].flatMap((i) => [-1, 0, 1].map((j) => `<g transform="translate(${i * w} ${j * h})">${body}</g>`)).join('');
@@ -32,6 +33,13 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 const confetti = Array.from({ length: 64 }, (_, i) => { const x = (i % 8) * 100 + 20 + rnd() * 60, y = Math.floor(i / 8) * 100 + 20 + rnd() * 60, c = [K.coral, K.grass, K.sky, K.yellow, '#fff'][i % 5], r = rnd() * 180; return at(x, y, r, 1, [`<rect x="-16" y="-6" width="32" height="12" rx="6" fill="${c}"/>`, `<circle r="10" fill="${c}"/>`, `<path d="M-14 10 0-14 14 10Z" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`][i % 3]); }).join('');
 const gingham = `${rect(200, 200, K.cream)}<g fill="${K.coral}"><rect width="100" height="200" opacity=".45"/><rect width="200" height="100" opacity=".45"/></g>`;
 
+// Teens
+const sqNames = Object.keys(SQ);
+const squiggles = (cols) => wrap(800, 800, Array.from({ length: 36 }, (_, i) => { const r = Math.floor(i / 6), q = i % 6; return `<g transform="translate(${q * 133.33 + (r % 2) * 66 + 26} ${r * 133.33 + 26}) scale(.78) rotate(${(i * 47) % 64 - 32} 50 50)">${mark(sqNames[(q * 3 + r * 5) % 8], cols[(q + r * 2) % cols.length], 11)}</g>`; }).join(''));
+const paper = Array.from({ length: 25 }, (_, i) => { const r = Math.floor(i / 5), q = i % 5, c = [T.lime, T.pink, T.cyan, T.coral, T.cream][(q + r * 2) % 5];
+  return at(q * 160 + (r % 2) * 80 + 40, r * 160 + 70, (i * 67) % 90 - 45, 1, [`<circle r="50" fill="${c}"/>`, `<path d="M-68-34-62 36 68 30 64-38Z" fill="${c}"/>`, `<path d="M-58 28A58 58 0 0 1 58 28Z" fill="${c}"/>`, `<path d="M-62 6-31-30 0 6 31-30 62 6" fill="none" stroke="${c}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>`][(q + r * 3) % 4]); }).join('');
+const chat = [[40, 40, 250, '#fff', 0], [430, 100, 170, T.lime, 1], [90, 200, 150, T.pink, 0], [340, 260, 280, '#fff', 1], [20, 360, 210, T.lime, 0], [400, 420, 190, T.pink, 1], [110, 520, 270, '#fff', 0], [500, 560, 230, T.lime, 1]].map(([x, y, w, c, me], i) => `<g transform="translate(${x} ${y})"><path d="M36 0H${w - 36}A36 36 0 0 1 ${w} 36V${me ? 62 : 36}A${me ? 10 : 36} ${me ? 10 : 36} 0 0 1 ${me ? w - 10 : w - 36} 72H${me ? 36 : 10}A${me ? 36 : 10} ${me ? 36 : 10} 0 0 1 0 ${me ? 36 : 62}V36A36 36 0 0 1 36 0Z" fill="${c}"/>${i % 3 === 2 ? [0, 1, 2].map((k) => `<circle cx="${w / 2 - 26 + k * 26}" cy="36" r="8" fill="${T.ink}"/>`).join('') : `<rect x="34" y="30" width="${w - 68}" height="12" rx="6" fill="${T.ink}"/>`}</g>`).join('');
+
 export const patterns = {
   kids: {
     'doodles-cream': { w: 800, h: 800, body: rect(800, 800, K.cream) + wrap(800, 800, doodles) },
@@ -43,12 +51,11 @@ export const patterns = {
     gingham: { w: 200, h: 200, body: gingham },
   },
   teens: {
-    // 45° bands in track colours; the width divides the tile exactly, so it repeats.
-    'four-strips': { w: 800, h: 800, body: rect(800, 800, T.night) + Array.from({ length: 16 }, (_, i) => `<path d="M${i * 100 - 800} 800L${i * 100} 0H${i * 100 + (i % 2 ? 0 : 60)}L${i * 100 - 800 + (i % 2 ? 0 : 60)} 800Z" fill="${TRACKS[(i / 2) % 4 | 0].color}"/>`).join('') },
-    circuit: { w: 400, h: 400, body: rect(400, 400, T.night) + `<g fill="none" stroke="${T.lime}" stroke-width="4"><path d="M0 60H120L180 120V280L240 340H400M0 340H60L100 300V200M400 60H300L260 100V200L320 260H360M60 0V20M60 400V380"/></g><g fill="${T.night}" stroke="${T.lime}" stroke-width="4"><circle cx="100" cy="190" r="11"/><circle cx="370" cy="260" r="11"/><circle cx="60" cy="28" r="11"/><circle cx="60" cy="372" r="11"/></g>` },
-    code: { w: 800, h: 480, body: rect(800, 480, T.night) + Array.from({ length: 12 }, (_, r) => { let x = 24 + [0, 40, 80, 40, 0, 0, 40, 80, 80, 40, 0, 40][r]; const o = []; seed = 31 + r * 97; while (x < 700) { const w = 30 + rnd() * 110; if (x + w > 780) break; o.push(`<rect x="${x.toFixed(0)}" y="${r * 40 + 13}" width="${w.toFixed(0)}" height="14" rx="7" fill="${[T.cyan, T.cyan, '#2B6F88', T.paper, '#2B6F88'][Math.floor(rnd() * 5)]}"/>`); x += w + 18; if (rnd() < 0.22) break; } return o.join(''); }).join('') },
-    soundwave: { w: 800, h: 300, body: rect(800, 300, T.night) + Array.from({ length: 40 }, (_, i) => { const h = 20 + 105 * Math.abs(Math.sin((i * Math.PI) / 20) * Math.cos((i * Math.PI * 3) / 20)) + 90 * Math.abs(Math.sin((i * Math.PI) / 8)); return `<rect x="${i * 20 + 5}" y="${150 - h / 2}" width="10" height="${h}" rx="5" fill="${T.coral}"/>`; }).join('') },
-    film: { w: 400, h: 400, body: rect(400, 400, T.night) + `<g fill="${T.violet}">${Array.from({ length: 8 }, (_, i) => `<rect x="${i * 50 + 12}" y="14" width="26" height="22" rx="5"/><rect x="${i * 50 + 12}" y="164" width="26" height="22" rx="5"/>`).join('')}</g><g fill="none" stroke="${T.violet}" stroke-width="5"><rect x="14" y="52" width="172" height="96" rx="10"/><rect x="214" y="52" width="172" height="96" rx="10"/></g><g transform="translate(0 200)"><rect x="14" y="52" width="172" height="96" rx="10" fill="${T.violet}"/><rect x="214" y="52" width="172" height="96" rx="10" fill="none" stroke="${T.violet}" stroke-width="5"/><g fill="${T.violet}">${Array.from({ length: 8 }, (_, i) => `<rect x="${i * 50 + 12}" y="14" width="26" height="22" rx="5"/><rect x="${i * 50 + 12}" y="164" width="26" height="22" rx="5"/>`).join('')}</g></g>` },
-    'dots-night': { w: 160, h: 160, body: rect(160, 160, T.night) + TRACKS.map((t, i) => `<circle cx="${(i % 2) * 80 + 40}" cy="${(i >> 1) * 80 + 40}" r="10" fill="${t.color}"/>`).join('') },
+    'squiggles-cream': { w: 800, h: 800, body: rect(800, 800, T.cream) + squiggles([T.violet, T.coral, T.cyan, T.ink]) },
+    'squiggles-lime': { w: 800, h: 800, body: rect(800, 800, T.lime) + squiggles([T.ink]) },
+    'squiggles-violet': { w: 800, h: 800, body: rect(800, 800, T.violet) + squiggles([TONE.violet]) },
+    'cut-paper': { w: 800, h: 800, body: rect(800, 800, T.violet) + wrap(800, 800, paper) },
+    'print-dots': { w: 480, h: 480, body: rect(480, 480, T.coral) + `<g fill="${T.cream}">${Array.from({ length: 800 }, (_, i) => { const r = i % 40, q = Math.floor(i / 40), x = q * 24 + (r % 2) * 12, y = r * 12, v = 0.5 + 0.5 * Math.sin((x / 480) * 2 * Math.PI + 1.3 * Math.sin((y / 480) * 2 * Math.PI)); return `<circle cx="${x}" cy="${y}" r="${(1 + v * 7.2).toFixed(2)}"/>${x < 9 ? `<circle cx="${x + 480}" cy="${y}" r="${(1 + v * 7.2).toFixed(2)}"/>` : ''}${y < 9 ? `<circle cx="${x}" cy="${y + 480}" r="${(1 + v * 7.2).toFixed(2)}"/>` : ''}`; }).join('')}</g>` },
+    'group-chat': { w: 800, h: 640, body: rect(800, 640, T.cyan) + wrap(800, 640, chat) },
   },
 };

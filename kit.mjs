@@ -1,11 +1,12 @@
 // Builds logos, colours, patterns, stickers, scenes and QR codes.
-// Usage: bun kit.mjs [logos|colours|patterns|cutouts|scenes|qr]
+// Usage: bun kit.mjs [logos|colours|patterns|cutouts|pieces|scenes|qr]
 import { writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
 import QRCode from 'qrcode';
 import { K, T, KIT, ROOT } from './brand.mjs';
 import { kids, teens } from './logos.mjs';
 import { patterns } from './patterns.mjs';
+import { mark, SQ } from './teens.mjs';
 const want = process.argv.slice(2), on = (n) => !want.length || want.includes(n);
 const out = (p) => { mkdirSync(`${KIT}${p}`, { recursive: true }); return `${KIT}${p}`; };
 const png = (svg, file, width) => sharp(Buffer.from(svg), { density: 200 }).resize({ width }).png().toFile(file);
@@ -15,7 +16,7 @@ if (on('logos')) for (const [d, set] of [['01-logo/kids/', kids], ['01-logo/teen
 
 if (on('colours')) for (const [n, names, bg] of [
   ['kids', { Coral: K.coral, Grass: K.grass, Sky: K.sky, Sunny: K.yellow, Butter: K.butter, Cream: K.cream, Ink: K.ink, 'Button green': K.green }, K.cream],
-  ['teens', { Night: T.night, Panel: T.panel, Paper: T.paper, 'Lime / Hardware': T.lime, 'Cyan / Software': T.cyan, 'Coral / Music': T.coral, 'Violet / Movies': T.violet }, T.night],
+  ['teens', { Lime: T.lime, Cyan: T.cyan, Coral: T.coral, Violet: T.violet, Pink: T.pink, Cream: T.cream, Ink: T.ink }, T.cream],
 ]) {
   const e = Object.entries(names);
   const ink = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return r * 0.299 + g * 0.587 + b * 0.114 < 140 ? '#fff' : '#111'; };
@@ -72,8 +73,17 @@ if (on('cutouts')) await Promise.all([
   cut('teens-sticker-sheet', ['3d-printer', 'robot', 'soldering-iron', 'laptop', 'phone', 'chip', 'guitar', 'mic', 'headphones', 'clapperboard', 'gimbal', 'tools'], '05-stickers/teens/'),
 ]);
 
-// Every scene at story size, plus a feed crop that keeps the people and about a third of the empty top.
-if (on('scenes')) await Promise.all(readdirSync(`${ROOT}art`).filter((f) => !f.includes('sheet') && f.endsWith('.jpg')).map(async (f) => {
+// Loose pieces for making teens posts by hand: squiggles, blank tape and blank chat bubbles, see-through.
+if (on('pieces')) {
+  const all = [], add = (n, w, h, body) => all.push([n, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${body}</svg>`]), cols = { white: '#fff', ...T };
+  for (const n of Object.keys(SQ)) for (const c of ['ink', 'coral', 'violet', 'white']) add(`squiggle-${n}-${c}`, 124, 124, `<g transform="translate(12 12)">${mark(n, cols[c], 11)}</g>`);
+  for (const c of ['white', 'lime', 'pink', 'cyan']) add(`tape-${c}`, 600, 100, `<path d="M0 4 9 0 588 3 600 96 582 100 12 97Z" fill="${cols[c]}"/>`);
+  for (const c of ['white', 'lime', 'pink', 'ink']) for (const me of [0, 1]) add(`bubble-${me ? 'right' : 'left'}-${c}`, 600, 160, me ? `<path d="M70 0H530A70 70 0 0 1 600 70V144A16 16 0 0 1 584 160H70A70 70 0 0 1 0 90V70A70 70 0 0 1 70 0Z" fill="${cols[c]}"/>` : `<path d="M70 0H530A70 70 0 0 1 600 70V90A70 70 0 0 1 530 160H16A16 16 0 0 1 0 144V70A70 70 0 0 1 70 0Z" fill="${cols[c]}"/>`);
+  await Promise.all(all.flatMap(([n, s]) => { const d = out('05-stickers/teens-pieces/'); writeFileSync(`${d}${n}.svg`, s); return png(s, `${d}${n}.png`, n.startsWith('squiggle') ? 600 : 1500); }));
+}
+
+// Kids scenes at story size (teens scenes come from posts.mjs), plus a feed crop that keeps the people and about a third of the empty top.
+if (on('scenes')) await Promise.all(readdirSync(`${ROOT}art`).filter((f) => f.startsWith('kids-') && !f.includes('sheet') && f.endsWith('.jpg')).map(async (f) => {
   const g = f.split('-')[0], n = f.slice(g.length + 1);
   const big = await sharp(`${ROOT}art/${f}`).resize(1080, 1920, { kernel: 'lanczos3', fit: 'cover' }).sharpen({ sigma: 0.8 }).toBuffer();
   await sharp(big).jpeg({ quality: 92 }).toFile(`${out(`06-scenes/${g}/story-9x16/`)}${n}`);

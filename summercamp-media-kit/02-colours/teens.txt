@@ -1,7 +1,7 @@
-Night             #0C0C10
-Panel             #1A1A21
-Paper             #F5F5F0
-Lime / Hardware   #C8F03C
-Cyan / Software   #4CC9F0
-Coral / Music     #FF6F59
-Violet / Movies   #9B7BFF
+Lime              #C8F03C
+Cyan              #4CC9F0
+Coral             #FF6F59
+Violet            #9B7BFF
+Pink              #FF9AD5
+Cream             #FFF6E6
+Ink               #15131F
