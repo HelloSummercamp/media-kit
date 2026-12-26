@@ -60,7 +60,7 @@ sh motion/teens3d/make.sh   # slow: 3D render
 bun guide.mjs
 ```
 
-**Change the 3D teens logo:** edit the times and moves in `pose()` in `scene.py`, and the same times in `sound.mjs`. Draft before the full render: `blender -b -P motion/teens3d/scene.py -- wide out/logo3d`, then `blender -b out/logo3d/wide.blend -P motion/teens3d/render.py -- out/logo3d/draft 25 10 every:3`. The tiles are characters through movement only: no faces, no added words. t is the gymnast, the first e rolls, the second e loves its headphones, n arrives by robot car, s is always late. A long render once turned the letters flat black halfway, so always run `bun motion/teens3d/check.mjs`. Meshy costs credits: ask before using `meshy.mjs`.
+**Change the 3D teens logo:** edit the times and moves in `pose()` (or `lpose()` for the loop) in `scene.py`, and the same times in `sound.mjs`. Draft before the full render: `blender -b -P motion/teens3d/scene.py -- wide out/logo3d`, then `blender -b out/logo3d/wide.blend -P motion/teens3d/render.py -- out/logo3d/draft 25 10 every:3`. The tiles are characters through movement only: no faces, no added words. t is the gymnast, the first e rolls, the second e loves its headphones, n arrives by robot car, s is always late. A long render once turned the letters flat black halfway, so always run `bun motion/teens3d/check.mjs`. Meshy costs credits: ask before using `meshy.mjs`.
 
 **Change the Summercamp intro:** check single moments first with `bun motion/render.mjs intro-wide still 0.5 3.2`, then render it. Run the sound scripts first on a fresh clone, because the soundtracks live in `out/`.
 

@@ -49,5 +49,5 @@ const rev = (off) => { const out = new Float32Array(N); for (const [d, fb] of [[
 const a = rev(0), b = rev(37); let pk = 0; for (let i = 0; i < N; i++) { const f = LOOP ? 1 : Math.min(1, (N - i) / (SR * .25)); L[i] = Math.tanh((L[i] + a[i]) * .85) * f; Q[i] = Math.tanh((Q[i] + b[i]) * .85) * f; pk = Math.max(pk, Math.abs(L[i]), Math.abs(Q[i])); }
 const S0 = LOOP ? N / 2 : 0, M = N - S0;
 const o = Buffer.alloc(44 + M * 4); o.write('RIFF', 0); o.writeUInt32LE(36 + M * 4, 4); o.write('WAVEfmt ', 8); o.writeUInt32LE(16, 16); o.writeUInt16LE(1, 20); o.writeUInt16LE(2, 22); o.writeUInt32LE(SR, 24); o.writeUInt32LE(SR * 4, 28); o.writeUInt16LE(4, 32); o.writeUInt16LE(16, 34); o.write('data', 36); o.writeUInt32LE(M * 4, 40);
-for (let i = 0; i < M; i++) { o.writeInt16LE(Math.round(L[S0 + i] / pk * .84 * 32767), 44 + i * 4); o.writeInt16LE(Math.round(Q[S0 + i] / pk * .84 * 32767), 46 + i * 4); }
+for (let i = 0; i < M; i++) { o.writeInt16LE(Math.round(L[S0 + i] / pk * (LOOP ? .64 : .84) * 32767), 44 + i * 4); o.writeInt16LE(Math.round(Q[S0 + i] / pk * (LOOP ? .64 : .84) * 32767), 46 + i * 4); }
 writeFileSync(`${ROOT}out/logo3d/${LOOP ? 'sound-loop' : 'sound'}.wav`, o); console.log('sound written');
